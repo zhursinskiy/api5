@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<style>
+    body {
+        margin: 0;
+        padding: 0;
+    }
+
+    #container {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        overflow: hidden;
+        height: 100vh;
+    }
+
+    p {
+        font-size: 10px;
+    }
+
+    .general {
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        background-color: cadetblue;
+        border-radius: 10px;
+        padding: 20px;
+    }
+</style>
+
+<body>
+    <div id="container">
+        <div class="general">
+            <button id="button">Show Something</button>
+        </div>
+    </div>
+</body>
+<script>
+    const url = 'https://pokeapi.co/api/v2/pokemon/pikachu';
+    const general = document.querySelector(".general")
+    const btn = document.getElementById("button")
+    async function addNewSomething() {
+        const response = await fetch(url);
+        const data = await response.json();
+        console.log(data)
+        general.innerHTML = `
+        <img src="${data.sprites.front_default}" alt="">
+        <strong>${data.name}</strong>
+        <span>ID: ${data.id}</span>
+        <span>Вес: ${data.weight}</span>
+        <button id="button">Show Something</button>`
+        document.getElementById("button").addEventListener("click", addNewSomething)
+    }
+    btn.addEventListener("click", addNewSomething)
+</script>
+
+</html>
